@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://rkrj4x6f7v7"]
+
+[ext_resource type="Script" uid="uid://dea0c4k46xvr3" path="res://assets/projectile_enemy.gd" id="1_qch5k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1ss1"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_b1xqg"]
+material = SubResource("StandardMaterial3D_d1ss1")
+
+[node name="projectile" type="Node3D"]
+script = ExtResource("1_qch5k")
+
+[node name="item" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_b1xqg")
