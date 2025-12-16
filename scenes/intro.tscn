@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhh1dplwok8bl"]
+
+[ext_resource type="Script" uid="uid://bqdscf5pu1otl" path="res://scenes/intro.gd" id="1_yjqpq"]
+[ext_resource type="VideoStream" uid="uid://cyelriv08cka2" path="res://assets/ffipc_intro.ogv" id="2_yjqpq"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yjqpq")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -548.0
+offset_right = 548.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.92, 0.92)
+pivot_offset = Vector2(548, 360)
+stream = ExtResource("2_yjqpq")
+autoplay = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_finished"]

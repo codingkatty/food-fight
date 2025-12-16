@@ -3,6 +3,7 @@ extends Node3D
 @onready var preview = $preview
 @onready var item = $item
 @onready var camera = get_parent().get_node("player/camera_mount/Camera3D")
+@onready var player = get_parent().get_node("player")
 
 var is_launched = false
 var l_pos = Vector3.ZERO
@@ -88,3 +89,6 @@ func _on_collide_body(body:Node3D) -> void:
 	if is_launched and not body.is_in_group("player"):
 		end_launch()
 		await camera._camera_shake()
+
+		if body.is_in_group("enemy"):
+			player.scoreupdate()

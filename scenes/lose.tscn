@@ -1,0 +1,30 @@
+[gd_scene load_steps=2 format=3 uid="uid://bj11lj7dpo88y"]
+
+[ext_resource type="Texture2D" uid="uid://dy85t2wmn7kvk" path="res://assets/lost.png" id="1_vjdtf"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -56.0
+offset_top = -35.0
+offset_right = 1198.0
+offset_bottom = 696.0
+color = Color(0.894118, 0.960784, 1, 1)
+
+[node name="image" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+pivot_offset = Vector2(1133, 744)
+texture = ExtResource("1_vjdtf")
