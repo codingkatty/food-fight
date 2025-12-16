@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3ldj584j65o4"]
+
+[ext_resource type="PackedScene" uid="uid://c5fimdephh5al" path="res://assets/burger/burger.gltf" id="1_f4jdf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vxfsc"]
+size = Vector3(0.669662, 0.511597, 0.768005)
+
+[node name="burger" type="Area3D"]
+
+[node name="burgurrrr" parent="." instance=ExtResource("1_f4jdf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00240326, 0.256042, -0.00228882)
+shape = SubResource("BoxShape3D_vxfsc")

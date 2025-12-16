@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cj062fxamv8cj"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_color = Color(0.609509, 0.828099, 0.976923, 1)
+emission = Color(0.275632, 0.846387, 0.905573, 1)
+emission_energy_multiplier = 2.0

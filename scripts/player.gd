@@ -5,6 +5,9 @@ extends CharacterBody3D
 @onready var animation_player = $visuals/player/AnimationPlayer
 @onready var cam = camera_mount.get_node("Camera3D")
 @onready var hand = $visuals/player/hand
+@onready var burger = hand.get_node("burger")
+@onready var timer = $cooldown
+@onready var healthbar = $health
 
 var projectile
 var hand_oripos: Vector3
@@ -22,6 +25,9 @@ var sens_vertical = 0.3
 var is_locked = false
 var is_throwing = false
 var throw_anim = false
+var throw_cooldown = false
+
+var life = 3
 
 func _ready():
 	projectile = get_node(projectile_path)
@@ -50,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	if Input.is_action_just_pressed("throw"):
+	if Input.is_action_just_pressed("throw") and not throw_cooldown and not is_throwing:
 		is_throwing = true
 		is_locked = true
 
@@ -64,7 +70,7 @@ func _physics_process(delta: float) -> void:
 		if animation_player.current_animation != "prepare" and not throw_anim:
 			animation_player.play("prepare")
 			throw_anim = true
-	elif Input.is_action_pressed("throw"):
+	elif Input.is_action_pressed("throw") and not throw_cooldown and is_throwing:
 		var cam_forward = -cam.global_transform.basis.z
 		var throw_direction = cam_forward.normalized()
 
@@ -86,6 +92,11 @@ func _physics_process(delta: float) -> void:
 		hand_tween.tween_property(hand, "position", hand_oripos, 0.2)
 		var cam_tween = create_tween()
 		cam_tween.tween_property(cam, "position", cam_oripos, 0.2)
+
+		throw_cooldown = true
+		timer.start(0.5)
+		burger.visible = false
+
 		is_throwing = false
 		throw_anim = false
 		is_locked = false
@@ -116,3 +127,18 @@ func _physics_process(delta: float) -> void:
 
 	if !is_locked:
 		move_and_slide()
+
+func take_damage() -> void:
+	life -= 1
+	if life == 2:
+		healthbar.get_node("heart3").visible = false
+	elif life == 1:
+		healthbar.get_node("heart2").visible = false
+	elif life == 0:
+		healthbar.get_node("heart1").visible = false
+	if life <= 0:
+		pass
+
+func _on_cooldown_timeout() -> void:
+	throw_cooldown = false
+	burger.visible = true

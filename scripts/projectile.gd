@@ -2,12 +2,15 @@ extends Node3D
 
 @onready var preview = $preview
 @onready var item = $item
+@onready var camera = get_parent().get_node("player/camera_mount/Camera3D")
 
 var is_launched = false
 var l_pos = Vector3.ZERO
 var l_vel = Vector3.ZERO
 var gravity = Vector3(0, -9.8, 0)
 var launch_time = 0.0
+
+const explosion_effect = preload("res://assets/explosion.tscn")
 
 func _ready() -> void:
 	item.visible = false
@@ -72,6 +75,16 @@ func launch_item(p0, v0, g):
 	is_launched = true
 
 func end_launch():
+	if is_launched:
+		var explosion = explosion_effect.instantiate()
+		get_parent().add_child(explosion)
+		explosion.global_position = item.global_position
+
 	is_launched = false
 	item.visible = false
 	launch_time = 0.0
+
+func _on_collide_body(body:Node3D) -> void:
+	if is_launched and not body.is_in_group("player"):
+		end_launch()
+		await camera._camera_shake()

@@ -15,9 +15,18 @@ run/main_scene="uid://dtm76sdf2lg6p"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[global_group]
+
+player=""
+enemy=""
 
 [importer_defaults]
 

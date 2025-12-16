@@ -12,6 +12,9 @@ const JUMP_VELOCITY = 4.5
 @onready var anim_tree = $AnimationTree
 @onready var projectile = $projectile
 @onready var hand = $enemy/Armature/hand
+@onready var drink = hand.get_node("drink")
+
+var has_thrown = false
 
 func _ready() -> void:
 	player = get_node(player_path)
@@ -23,6 +26,8 @@ func _physics_process(delta: float) -> void:
 	
 	match state_machine.get_current_node():
 		"idle":
+			drink.visible = true
+			has_thrown = false
 			if randf() < 0.01:
 				nav_agent.set_target_position(NavigationServer3D.map_get_random_point(get_world_3d().navigation_map, 1, false))
 				state_machine.travel("run")
@@ -38,8 +43,11 @@ func _physics_process(delta: float) -> void:
 			look_at(next_pos, Vector3.UP)
 			move_and_slide()
 		"throw":
-			look_at(player.global_position, Vector3.UP)
-			projectile.launch_item(hand.global_position, launch_vel(player.global_position + Vector3(0, 2, 0) - hand.global_position, 9.8), Vector3(0, -9.8, 0))
+			drink.visible = false
+			if not has_thrown:
+				look_at(player.global_position, Vector3.UP)
+				projectile.launch_item(hand.global_position, launch_vel(player.global_position + Vector3(0, 2, 0) - hand.global_position, 9.8), Vector3(0, -9.8, 0))
+				has_thrown = true
 
 func launch_vel(targ: Vector3, g):
 	var distance = targ.length()
@@ -49,7 +57,6 @@ func launch_vel(targ: Vector3, g):
 	var vz = targ.z / t
 	var vy = (targ.y + 0.5 * g * t * t) / t * 1.2
 
-	print("vel: ", Vector3(vx, vy, vz))
 	return Vector3(vx, vy, vz)
 
 func target_in_range():

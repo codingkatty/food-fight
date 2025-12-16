@@ -1,7 +1,10 @@
-[gd_scene load_steps=11 format=4 uid="uid://d1pwpeitp2k1n"]
+[gd_scene load_steps=14 format=4 uid="uid://d1pwpeitp2k1n"]
 
-[ext_resource type="Script" uid="uid://cpl7kmpj2s561" path="res://assets/player.gd" id="1_3mip4"]
+[ext_resource type="Script" uid="uid://cpl7kmpj2s561" path="res://scripts/player.gd" id="1_3mip4"]
 [ext_resource type="Material" uid="uid://c6sqvy3utq01l" path="res://assets/player_mat.tres" id="2_3mip4"]
+[ext_resource type="Script" uid="uid://da31c5pidqin6" path="res://scripts/camera.gd" id="3_insbl"]
+[ext_resource type="PackedScene" uid="uid://c5fimdephh5al" path="res://assets/burger/burger.gltf" id="3_rug40"]
+[ext_resource type="Texture2D" uid="uid://v86dpmp75vte" path="res://assets/heart.png" id="5_mxi64"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_674bt"]
 radius = 1.61095
@@ -306,7 +309,7 @@ _data = {
 [sub_resource type="SphereMesh" id="SphereMesh_insbl"]
 material = ExtResource("2_3mip4")
 
-[node name="player" type="CharacterBody3D"]
+[node name="player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_3mip4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -372,7 +375,6 @@ bones/6/rotation = Quaternion(-0.62656, -0.0606547, -0.0752011, 0.773362)
 bones/6/scale = Vector3(1, 1, 1)
 
 [node name="Player" type="MeshInstance3D" parent="visuals/player/Armature/Skeleton3D"]
-layers = 2
 mesh = SubResource("ArrayMesh_ki423")
 skin = SubResource("Skin_7afpc")
 
@@ -390,9 +392,46 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.60471, 3.27325, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="visuals/player/hand"]
 mesh = SubResource("SphereMesh_insbl")
 
+[node name="burger" parent="visuals/player/hand" instance=ExtResource("3_rug40")]
+transform = Transform3D(1.98883, 0.21107, -3.97581e-10, -0.152324, 1.43529, -1.38446, -0.146109, 1.37673, 1.44335, 0, 0.364365, -0.668222)
+
 [node name="camera_mount" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="camera_mount"]
 transform = Transform3D(1, 0, 0, 0, 0.991308, 0.131564, 0, -0.131564, 0.991308, 4.32786, 1.70287, 9.39474)
 fov = 65.0
+script = ExtResource("3_insbl")
+
+[node name="cooldown" type="Timer" parent="."]
+
+[node name="health" type="CanvasLayer" parent="."]
+
+[node name="heart1" type="TextureRect" parent="health"]
+texture_filter = 1
+offset_left = 4.0
+offset_top = 570.0
+offset_right = 44.0
+offset_bottom = 610.0
+scale = Vector2(1.99, 1.873)
+texture = ExtResource("5_mxi64")
+
+[node name="heart2" type="TextureRect" parent="health"]
+texture_filter = 1
+offset_left = 90.0
+offset_top = 570.0
+offset_right = 130.0
+offset_bottom = 610.0
+scale = Vector2(1.99, 1.873)
+texture = ExtResource("5_mxi64")
+
+[node name="heart3" type="TextureRect" parent="health"]
+texture_filter = 1
+offset_left = 176.0
+offset_top = 570.0
+offset_right = 216.0
+offset_bottom = 610.0
+scale = Vector2(1.99, 1.873)
+texture = ExtResource("5_mxi64")
+
+[connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]
